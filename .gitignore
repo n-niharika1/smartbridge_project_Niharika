@@ -1,0 +1,45 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# ---- Environment & secrets ----
+.env
+.env.*
+!.env.example
+*.local
+
+# ---- Database ----
+*.db
+*.sqlite3
+finrelief.db
+
+# ---- Node / frontend ----
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- Archives / large local artifacts ----
+*.zip
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- Claude (local development only — must NEVER be uploaded to GitHub) ----
+.claude/
+CLAUDE.md
+
+# ---- Local-only deployment notes ----
+DEPLOYMENT.md

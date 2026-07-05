@@ -1,0 +1,37 @@
+# Render Blueprint for FinRelief AI backend (FastAPI + SQLite).
+# Deploy: Render Dashboard -> New -> Blueprint -> connect this repo.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: finrelief-backend
+    runtime: python
+    # NOTE: a persistent disk (below) requires a paid instance (Starter+).
+    # On the FREE plan, remove the `disk:` block and switch DATABASE_URL to a
+    # hosted Postgres (see README/DEPLOYMENT.md) — the free filesystem is
+    # ephemeral and SQLite data would reset on each spin-down/redeploy.
+    plan: starter
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: "/"
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: SECRET_KEY
+        generateValue: true          # Render generates a strong random secret
+      - key: ALGORITHM
+        value: "HS256"
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "120"
+      - key: DATABASE_URL
+        value: "sqlite:////var/data/finrelief.db"   # 4 slashes = absolute path on the disk
+      - key: GEMINI_MODEL
+        value: "gemini-2.5-flash"
+      - key: GOOGLE_API_KEY
+        sync: false                  # set your real key in the Render dashboard
+      - key: BACKEND_CORS_ORIGINS
+        sync: false                  # set to your Vercel URL, e.g. https://your-app.vercel.app
+    disk:
+      name: finrelief-data
+      mountPath: /var/data           # DATABASE_URL points the SQLite file here
+      sizeGB: 1
