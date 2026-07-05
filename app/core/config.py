@@ -41,13 +41,17 @@ class Settings(BaseSettings):
     GEMINI_MODEL: str = "gemini-2.5-flash"
 
     # ---- CORS ----
+    # Explicit allowed origins. The production Vercel domain is included by
+    # default so the deployed frontend works even if BACKEND_CORS_ORIGINS is
+    # not set on the backend host. Override via the env var to add more.
     BACKEND_CORS_ORIGINS: List[str] = [
         "http://localhost:5173",
         "http://localhost:5174",
+        "https://smartbridge1.vercel.app",
     ]
-    # Optional regex to allow a family of origins (e.g. Vercel preview URLs).
-    # Default matches any *.vercel.app deployment so preview builds work too.
-    CORS_ORIGIN_REGEX: str = r"https://.*\.vercel\.app"
+    # Regex allowing a family of origins (Vercel preview + production URLs).
+    # Matches any https://<something>.vercel.app so preview builds work too.
+    CORS_ORIGIN_REGEX: str = r"https://[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.vercel\.app"
 
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod
